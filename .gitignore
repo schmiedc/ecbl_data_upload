@@ -6,4 +6,5 @@ __pycache__/
 ECBL_CP_Data_Storage.ods
 NAS
 input
-
+slurm-*.out
+logs/
