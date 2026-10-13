@@ -1,0 +1,50 @@
+Test dataset
+
+IMTM
+C1230R1
+C1230R2
+C1230R3
+C1230R4
+C1231R1
+C1231R2
+C1231R3
+C1231R4
+
+MEDINA
+C1011R1
+C1011R2
+C1011R3
+C1011R4
+C1012R1
+C1012R2
+C1012R3
+C1012R4
+
+Batch data YYMMDD
+CP_Output >> Result files from Cell Profiler: aggregated, masks, and single cell profiles as well as QC
+Files >> scripts, pipelines and load.csv file
+IllumCorr >> Results file for illumination per channel
+Images >> .tif images
+setup_CPP >> processing related files
+Tar >> Tarred images?
+
+About 45 GB for one plate
+
+
+1. Sort out different datasets
+EACL
+OASIS
+Brighfield
+ECBL: MEDINA, IMTM, USC, FMP
+
+2. Remove if possible failed datasets
+Include a checker to only transform data that passed
+
+Test Data based on 
+1 site
+2 plates
+
+~100GB
+
+
+
