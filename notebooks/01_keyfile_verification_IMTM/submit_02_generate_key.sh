@@ -1,18 +1,27 @@
 #!/bin/bash
 #
-#SBATCH --job-name=Generate_key_file
+#SBATCH --job-name=create_keyfile_IMTM
 #SBATCH --nodes=1
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
 
-# activate transfer-env
-source /euopen/screeningunit/Bioactives/transfer-env/bin/activate
-echo "Activated transfer-env"
+set -euo pipefail
 
-# get the directory where the script is executed from
-base_path="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
-echo "Script directory: $base_path"
+base_path="${SLURM_SUBMIT_DIR}"
+echo "Submit directory: $base_path"
 
-# call python and execute script on base path
-/euopen/screeningunit/Bioactives/transfer-env/bin/python $base_path/05_create_load_data_csv_FMP_U2OS.py $base_path
+env_path=/euopen/schmiedc/envs/ecbl-data-upload
+echo "Python: $($env_path/bin/python --version)"
 
-# deactivate transfer-env
-deactivate
+# Input folder read by the notebook
+export IMTM_INPUT=/euopen/screeningunit/Cellpainting/IMTM
+echo "Input: $IMTM_INPUT"
+
+notebook="02_generate_key_file_IMTM_HepG2.ipynb"
+
+$env_path/bin/jupyter nbconvert \
+  --to notebook \
+  --execute "$base_path/$notebook" \
+  --output "${notebook%.ipynb}_executed_${SLURM_JOB_ID}.ipynb" \
+  --output-dir "$base_path/logs" \
+  --ExecutePreprocessor.timeout=-1
