@@ -1,0 +1,9 @@
+{
+    "input_directory": "/media/schmied.christopher/T7 Shield/Datasets/ECBL_restructure/input/IMTM/",
+    "output_directory": "/media/schmied.christopher/T7 Shield/Datasets/ECBL_restructure/ready_to_upload/",
+    "keyfile_directory": "/home/schmied.christopher/FMP_Docs/Projects/eu_os_ecbl_data_upload/keyfiles/",
+    "filename_keyfile": "IMTM_HepG2_keyfile_passed.csv",
+    "annotation_directory": "/media/schmied.christopher/T7 Shield/Datasets/ECBL_restructure/annotations/",
+    "filename_annotation": "2023-08-14_Annotation2_IMTM_HepG2.csv",
+    "top_path_cpg": "/home/ubuntu/bucket/"
+}
