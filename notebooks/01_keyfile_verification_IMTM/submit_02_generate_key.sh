@@ -21,7 +21,7 @@ echo "Input: $IMTM_INPUT"
 export KEYFILE_OUTPUT=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/keyfiles/
 echo "Output: $KEYFILE_OUTPUT"
 
-notebook="02_generate_key_file_IMTM_HepG2.ipynb"
+notebook="01_generate_key_file_IMTM_HepG2.ipynb"
 
 $env_path/bin/jupyter nbconvert \
   --to notebook \

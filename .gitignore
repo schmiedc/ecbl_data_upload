@@ -8,3 +8,4 @@ NAS
 input
 slurm-*.out
 logs/
+Archive_*
