@@ -9,3 +9,6 @@ input
 slurm-*.out
 logs/
 Archive_*
+example_notebooks
+IMTM_Missing_Results.ods
+IMTM_Missing_Results.xlsx
