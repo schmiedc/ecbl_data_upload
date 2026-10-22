@@ -1,0 +1,28 @@
+Plate randomization: 
+1. Use Echo picklists R1, R2, R3, R4 
+
+2 Negative and Positive controls to the compound mother plates:
+
+DMSO to column 23 A-P, to column 24 E-P.
+5 mM Nocodazole to A24 and B24.
+5 mM Tetrandrine to C24 and D24.  
+
+3. The provided Nocodazole/Tetrandrine solutions are 10 mM. Then the compound mother plates are ready to be used with either the R1, R2, R3 or R4 Echo picklist. 
+
+4. IMPORTANT: Replicates as biological replicates NOT technical replicates. Thus R1-R4 should be generated in different batches (new cell seeding) 
+
+Channel assignment in Microscopy protocol: 
+Channel 1: DNA 
+Channel 2: ER 
+Channel 3: AGP 
+Channel 4: Mito 
+
+MEDINA was deviating from this pattern
+
+Checked settings for IMTM
+C01.tif DNA
+C02.tif ER
+C03.tif AGP
+C04.tif Mito
+
+
