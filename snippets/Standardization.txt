@@ -26,3 +26,11 @@ C03.tif AGP
 C04.tif Mito
 
 
+
+---
+Time to finish: 2 plates 
+Stage image data (copy): 
+Stage load data:
+Stage intermediate files:
+
+
