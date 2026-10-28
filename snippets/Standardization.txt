@@ -29,8 +29,8 @@ C04.tif Mito
 
 ---
 Time to finish: 2 plates 
-Stage image data (copy): 
-Stage load data:
-Stage intermediate files:
+Stage image data (copy): 3 min 37 secs
+Stage load data: 3.4 secs
+Stage intermediate files: ~40 min
 
 
