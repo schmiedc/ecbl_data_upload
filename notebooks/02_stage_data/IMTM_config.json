@@ -6,5 +6,6 @@
     "annotation_directory": "/home/schmied.christopher/FMP_Docs/Projects/eu_os_ecbl_data_upload/outputs/IMTM/",
     "external_metadata_name": "external_metadata.tsv",
     "platemap_name": "PLATEMAP_Source_Destination.csv",
-    "top_path_repository": "/home/ubuntu/bucket/"
+    "top_path_repository": "/home/ubuntu/bucket/",
+    "n_sites": 9
 }
