@@ -3,12 +3,13 @@
 #SBATCH --job-name=stage_image_data_IMTM
 #SBATCH --nodes=1
 #SBATCH --time=24:00:00
-#SBATCH --output=logs/%x_%j.out
-#SBATCH --error=logs/%x_%j.err
+#SBATCH --output=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs/%x_%j.out
+#SBATCH --error=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs/%x_%j.err
 
 set -euo pipefail
 
 base_path="${SLURM_SUBMIT_DIR}"
+log_dir=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs
 echo "Submit directory: $base_path"
 
 env_path=/euopen/schmiedc/envs/ecbl-data-upload
@@ -25,5 +26,5 @@ $env_path/bin/jupyter nbconvert \
   --to notebook \
   --execute "$base_path/$notebook" \
   --output "${notebook%.ipynb}_executed_${SLURM_JOB_ID}.ipynb" \
-  --output-dir "$base_path/logs" \
+  --output-dir "$log_dir" \
   --ExecutePreprocessor.timeout=-1
