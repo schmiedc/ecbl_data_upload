@@ -1,6 +1,5 @@
 .env
 data/
-outputs/
 __pycache__/
 .ipynb_checkpoints/
 ECBL_CP_Data_Storage.ods

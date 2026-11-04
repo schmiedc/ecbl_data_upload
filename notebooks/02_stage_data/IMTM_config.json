@@ -1,9 +1,9 @@
 {
-    "input_directory": "/media/schmied.christopher/T7 Shield/Datasets/ECBL_restructure/input/IMTM/",
-    "output_directory": "/media/schmied.christopher/T7 Shield/Datasets/ECBL_restructure/ready_to_upload/",
-    "keyfile_directory": "/home/schmied.christopher/FMP_Docs/Projects/eu_os_ecbl_data_upload/keyfiles/",
+    "input_directory": "/euopen/screeningunit/Cellpainting/IMTM/",
+    "output_directory": "/euopen/schmiedc/ECBL_restructure/",
+    "keyfile_directory": "/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/keyfiles/",
     "filename_keyfile": "IMTM_HepG2_keyfile_passed.csv",
-    "annotation_directory": "/home/schmied.christopher/FMP_Docs/Projects/eu_os_ecbl_data_upload/outputs/IMTM/",
+    "annotation_directory": "/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/outputs/IMTM/",
     "external_metadata_name": "external_metadata.tsv",
     "platemap_name": "PLATEMAP_Source_Destination.csv",
     "top_path_repository": "/home/ubuntu/bucket/",
