@@ -2,7 +2,9 @@
 #
 #SBATCH --job-name=stage_image_data_IMTM
 #SBATCH --nodes=1
-#SBATCH --time=24:00:00
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
+#SBATCH --time=2-00:00:00
 #SBATCH --output=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs/%x_%j.out
 #SBATCH --error=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs/%x_%j.err
 
