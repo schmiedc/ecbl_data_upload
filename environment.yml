@@ -1,0 +1,31 @@
+name: ecbl-data-upload
+channels:
+  - conda-forge
+dependencies:
+  - h5py
+  - ipykernel
+  - jupyterlab
+  - matplotlib
+  - matplotlib-venn
+  - networkx
+  - notebook
+  - numpy
+  - openpyxl
+  - pandas
+  - pip
+  - plotly
+  - pytest
+  - python=3.12
+  - python-dotenv
+  - pyyaml
+  - scipy
+  - seaborn
+  - sqlalchemy
+  - statsmodels
+  - tabulate
+  - tqdm
+  - pip:
+    - duckdb==2.0.0
+    - ecbl_data_upload==0.1.0
+
+prefix: "/home/schmied.christopher/micromamba/envs/ecbl-data-upload"
