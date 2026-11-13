@@ -14,20 +14,20 @@ After the test run: critical checks only
 
 3. Data integrity
 
-[] Hash comparison of one plate: mismatches: 0, and testzip() passes for every zip
+[x] Hash comparison of one plate: mismatches: 0, and testzip() passes for every zip
 
 4. Semantic correctness (by hand, once)
 
-[] Fiji: the Nuclei mask lies on the DNA image, the Cells mask on the ER image, and the Skeleton on the Mito image
+[x] Fiji: the Nuclei mask lies on the DNA image, the Cells mask on the ER image, and the Skeleton on the Mito image
 
 5. Usability for downloaders (once)
 
-[] Unzip a copy of one plate with find, and confirm every PathName/FileName in load_data_with_illum.csv resolves to an existing file
+[x] Unzip a copy of one plate with find, and confirm every PathName/FileName in load_data_with_illum.csv resolves to an existing file
 
 6. Before the full run
 
-[] Upload root decided, and the Files paths match it
-[] Test filters disabled in all four notebooks
+[x] Upload root decided, and the Files paths match it
+[x] Test filters disabled in all four notebooks
  
  
 TODO:

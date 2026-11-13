@@ -6,6 +6,6 @@
     "annotation_directory": "/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/outputs/IMTM/",
     "external_metadata_name": "external_metadata.tsv",
     "platemap_name": "PLATEMAP_Source_Destination.csv",
-    "top_path_repository": "/home/ubuntu/bucket/",
+    "top_path_repository": "EU-OS_ECBL_CP",
     "n_sites": 9
 }
