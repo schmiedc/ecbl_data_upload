@@ -40,3 +40,13 @@ External metadata creation > 03_generate_annotations.ipynb
 DONE: Add SMILES, InchiKey etc for controls
 DONE: Add ChEMBL Ids for controls 
 
+
+Sizing 
+Input: 141 GB for 2 plates 70.5 GB per plate
+Staging: 70 GB for 2 plates 35 GB per plate
+
+3096 lines for manifest per plate 
+1152 lines for annotations
+
+
+
