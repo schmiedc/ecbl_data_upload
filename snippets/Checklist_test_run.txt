@@ -1,0 +1,37 @@
+After the test run: critical checks only
+
+1. Runs completed
+
+ All four notebooks ran to the end, with no traceback in any of them
+ No ERROR lines in the four logs
+
+2. Notebook 04 results
+
+ Manifest findings: only NOTE
+ Image data findings: 0
+ IMTM_annotations.tsv has 2,304 rows (2 plates × 384 wells × 3 objects)
+ The mask-field check passed (no assert)
+
+3. Data integrity
+
+ Hash comparison of one plate: mismatches: 0, and testzip() passes for every zip
+
+4. Semantic correctness (by hand, once)
+
+ Fiji: the Nuclei mask lies on the DNA image, the Cells mask on the ER image, and the Skeleton on the Mito image
+
+5. Usability for downloaders (once)
+
+ Unzip a copy of one plate with find, and confirm every PathName/FileName in load_data_with_illum.csv resolves to an existing file
+
+6. Before the full run
+
+ Upload root decided, and the Files paths match it
+ Test filters disabled in all four notebooks
+ 
+ 
+ 
+Martin: Source channel for segementations:
+DNA > Nuclei
+ER > Cell
+Skeleton > Mito
