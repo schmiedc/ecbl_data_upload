@@ -5,17 +5,19 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=2-00:00:00
-#SBATCH --output=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs/%x_%j.out
-#SBATCH --error=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs/%x_%j.err
+#SBATCH --output=/euopen/schmiedc/ecbl_data_upload/logs/%x_%j.out
+#SBATCH --error=/euopen/schmiedc/ecbl_data_upload/logs/%x_%j.err
 
 set -euo pipefail
 
 base_path="${SLURM_SUBMIT_DIR}"
-log_dir=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/logs
+log_dir=/euopen/schmiedc/ecbl_data_upload/logs
+cd "$base_path"                                   # notebooks read the config from the working directory
 echo "Submit directory: $base_path"
 
 env_path=/euopen/schmiedc/envs/ecbl-data-upload
-echo "Python: $($env_path/bin/python --version)"
+export PATH="$env_path/bin:$PATH"                 # kernel uses the environment's Python
+echo "Python: $(python --version)"
 
 # Paths come from the config next to the notebook
 config="$base_path/IMTM_config.json"
@@ -24,7 +26,7 @@ cat "$config"
 
 notebook="01_stage_image_data.ipynb"
 
-$env_path/bin/jupyter nbconvert \
+jupyter nbconvert \
   --to notebook \
   --execute "$base_path/$notebook" \
   --output "${notebook%.ipynb}_executed_${SLURM_JOB_ID}.ipynb" \
