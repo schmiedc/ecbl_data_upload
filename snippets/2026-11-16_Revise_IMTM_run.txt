@@ -2,19 +2,20 @@
 
 ## Priority 1 – blocks the full run (in this order)
 - [ ] **Channel mapping protocol 2:** wait for the imaging site's confirmation (C01 = DNA in both protocols?)
-- [x] **01: `CHANNEL_MAP` to C number only** (after confirmation)
-- [ ] **Resubmit 01** once: new platemaps for all plates + the 20 skipped plates
-- [x] **02: skip plates without zips** (log an ERROR instead of stopping the notebook)
-- [x] **03: measure the first plate on the cluster** → if far beyond ~18 min, `PARTITION_BY` or parallel jobs per batch
-- [x] **04: file checker image name pattern** `^.+_` instead of `^[A-Za-z0-9]+_`
-- [x] **04: mask-field check by well + field** (apply the new cell)
-- [ ] **04: confirm applied:** `source_image` + `annotation_type`, `VEHICLE_IDS` (DMSO → `not applicable`), `.iloc[0]` in `UPLOAD_ROOT`
+- [x] **01: `CHANNEL_MAP` to C number only**
+- [x] **02: skip plates without zips**
+- [x] **04: file checker image name pattern** `^.+_`
+- [x] **04: mask-field check by well + field** ← the version I checked still had the old `FIELD_ROOT` cell
+- [x] **04:** `source_image`, `VEHICLE_IDS`, `.iloc[0]`
+- [x] **04: decide `annotation_type`** (add the column, or remove it from the README)
+- [ ] **03: check `MASK_PATTERN` against the mask names of one plate from the newer batches** (250417 / 250522 / 250528)
+- [ ] **Resubmit 01:** new platemaps for all plates + the 20 skipped plates
+- [ ] **03: measure the first plate on the cluster** → if far beyond ~18 min, `PARTITION_BY` or parallel jobs per batch
 - [ ] Run **02 → 03 → 04**, then check logs + findings
 
 ## Priority 2 – before the upload
-- [ ] **Check the impact of the wrong layouts outside the workflow:** QC (keyfile "passed") and ECBD consensus profiles for the affected plates
 - [ ] Optional: control plausibility check in the profiles (nocodazole as outlier, DMSO clusters)
-- [ ] 02: missing fields as WARNING with the list of fields
+- [ ] Cosmetic: duplicate `VEHICLE_IDS` and the old DMSO line in the 04 spec; comment above `CHANNEL_MAP` in 01
 - [ ] README: fill TODOs (accession, ECBD link, licence, citation, contact), DMSO convention, check disk-space factor after the run
 - [ ] Decide where the README goes (in the upload + manifest, or study description)
 
