@@ -1,0 +1,30 @@
+# TODO – IMTM full run
+
+## Priority 1 – blocks the full run (in this order)
+- [ ] **Channel mapping protocol 2:** wait for the imaging site's confirmation (C01 = DNA in both protocols?)
+- [x] **01: `CHANNEL_MAP` to C number only** (after confirmation)
+- [ ] **Resubmit 01** once: new platemaps for all plates + the 20 skipped plates
+- [ ] **02: skip plates without zips** (log an ERROR instead of stopping the notebook)
+- [ ] **03: measure the first plate on the cluster** → if far beyond ~18 min, `PARTITION_BY` or parallel jobs per batch
+- [ ] **04: file checker image name pattern** `^.+_` instead of `^[A-Za-z0-9]+_`
+- [ ] **04: mask-field check by well + field** (apply the new cell)
+- [ ] **04: confirm applied:** `source_image` + `annotation_type`, `VEHICLE_IDS` (DMSO → `not applicable`), `.iloc[0]` in `UPLOAD_ROOT`
+- [ ] Run **02 → 03 → 04**, then check logs + findings
+
+## Priority 2 – before the upload
+- [ ] **Check the impact of the wrong layouts outside the workflow:** QC (keyfile "passed") and ECBD consensus profiles for the affected plates
+- [ ] Optional: control plausibility check in the profiles (nocodazole as outlier, DMSO clusters)
+- [ ] 02: missing fields as WARNING with the list of fields
+- [ ] README: fill TODOs (accession, ECBD link, licence, citation, contact), DMSO convention, check disk-space factor after the run
+- [ ] Decide where the README goes (in the upload + manifest, or study description)
+
+## Priority 3 – upload
+- [ ] Piecewise upload to BIA
+- [ ] Submission form: MIFA metadata for the annotations component
+- [ ] Submission description: zip-to-zip linkage of the annotations
+
+## Later – next sites
+- [ ] Central site config (patterns, channel map, mask names, `FIELD_KEY`)
+- [ ] `n_sites` per plate in the keyfile (sites with 9 and 12 fields)
+- [ ] One load_data function per site in 02
+- [ ] Single-cell speed-up, if not already done for IMTM
