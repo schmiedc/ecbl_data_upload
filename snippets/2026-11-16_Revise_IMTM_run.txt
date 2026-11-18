@@ -1,7 +1,7 @@
 # TODO – IMTM full run
 
 ## Priority 1 – blocks the full run (in this order)
-- [ ] **Channel mapping protocol 2:** wait for the imaging site's confirmation (C01 = DNA in both protocols?)
+- [x] **Channel mapping protocol 2:** wait for the imaging site's confirmation (C01 = DNA in both protocols?)
 - [x] **01: `CHANNEL_MAP` to C number only**
 - [x] **02: skip plates without zips**
 - [x] **04: file checker image name pattern** `^.+_`
@@ -9,13 +9,12 @@
 - [x] **04:** `source_image`, `VEHICLE_IDS`, `.iloc[0]`
 - [x] **04: decide `annotation_type`** (add the column, or remove it from the README)
 - [ ] **03: check `MASK_PATTERN` against the mask names of one plate from the newer batches** (250417 / 250522 / 250528)
-- [ ] **Resubmit 01:** new platemaps for all plates + the 20 skipped plates
-- [ ] **03: measure the first plate on the cluster** → if far beyond ~18 min, `PARTITION_BY` or parallel jobs per batch
-- [ ] Run **02 → 03 → 04**, then check logs + findings
+
+ls /euopen/screeningunit/Cellpainting/IMTM/C1236R1/250417/CP_Output/Images | head -5
+
+- [x] **Resubmit 01:** new platemaps for all plates + the 20 skipped plates
 
 ## Priority 2 – before the upload
-- [ ] Optional: control plausibility check in the profiles (nocodazole as outlier, DMSO clusters)
-- [ ] Cosmetic: duplicate `VEHICLE_IDS` and the old DMSO line in the 04 spec; comment above `CHANNEL_MAP` in 01
 - [ ] README: fill TODOs (accession, ECBD link, licence, citation, contact), DMSO convention, check disk-space factor after the run
 - [ ] Decide where the README goes (in the upload + manifest, or study description)
 
@@ -29,3 +28,7 @@
 - [ ] `n_sites` per plate in the keyfile (sites with 9 and 12 fields)
 - [ ] One load_data function per site in 02
 - [ ] Single-cell speed-up, if not already done for IMTM
+
+# Check missing fields:
+grep "fields missing" Log_stage_load_data.log > missing_fields_IMTM.txt
+wc -l missing_fields_IMTM.txt
