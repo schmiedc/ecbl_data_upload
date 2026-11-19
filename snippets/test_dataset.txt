@@ -44,7 +44,22 @@ Test Data based on
 1 site
 2 plates
 
-~100GB
+~100GBcd 
+
+
+MEDINA:
+C1011R1 240717
+C1072R4 250508
+
+/euopen/screeningunit/Cellpainting/
+
+
+/home/screeningunit/FMP_Files/FB3/AG\ Screening\ Unit/Daten/ECBL_project/Test_dataset/MEDINA/
+
+rsync -av --progress C1011R1 /home/screeningunit/FMP_Files/FB3/AG\ Screening\ Unit/Daten/ECBL_project/Test_dataset/MEDINA/
+
+rsync -av --progress C1072R4 /home/screeningunit/FMP_Files/FB3/AG\ Screening\ Unit/Daten/ECBL_project/Test_dataset/MEDINA/
+
 
 
 

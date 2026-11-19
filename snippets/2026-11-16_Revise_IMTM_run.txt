@@ -32,3 +32,5 @@ ls /euopen/screeningunit/Cellpainting/IMTM/C1236R1/250417/CP_Output/Images | hea
 # Check missing fields:
 grep "fields missing" Log_stage_load_data.log > missing_fields_IMTM.txt
 wc -l missing_fields_IMTM.txt
+
+Additional errors 
