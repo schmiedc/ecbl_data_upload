@@ -34,3 +34,8 @@ grep "fields missing" Log_stage_load_data.log > missing_fields_IMTM.txt
 wc -l missing_fields_IMTM.txt
 
 Additional errors 
+
+Plate - image name mismatch
+
+Images named: C1241R1
+Plate folder is named: C1241R4
