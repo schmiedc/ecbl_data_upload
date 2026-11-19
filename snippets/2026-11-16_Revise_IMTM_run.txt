@@ -39,3 +39,7 @@ Plate - image name mismatch
 
 Images named: C1241R1
 Plate folder is named: C1241R4
+
+sbatch --job-name=check_prefixes --mem=4G --time=1:00:00 \
+       --output=/euopen/schmiedc/ecbl_data_upload/logs/check_prefixes_%j.out \
+       --wrap="/euopen/schmiedc/envs/ecbl-data-upload/bin/python Test_platename_imagename.py"
