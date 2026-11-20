@@ -12,3 +12,5 @@ Archive_*
 example_notebooks
 IMTM_Missing_Results.ods
 IMTM_Missing_Results.xlsx
+*.ods
+*.xlsx
