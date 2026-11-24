@@ -16,7 +16,8 @@ ls /euopen/screeningunit/Cellpainting/IMTM/C1236R1/250417/CP_Output/Images | hea
 
 ## Priority 2 – before the upload
 - [ ] README: fill TODOs (accession, ECBD link, licence, citation, contact), DMSO convention, check disk-space factor after the run
-- [ ] Decide where the README goes (in the upload + manifest, or study description)
+[ ] Finalize README.md 
+[ ] Copy README.md and add to manifest
 
 ## Priority 3 – upload
 - [ ] Piecewise upload to BIA
@@ -47,3 +48,17 @@ sbatch --job-name=check_prefixes --mem=4G --time=1:00:00 \
        
 ls <output>/data_notes_parts/IMTM/ | wc -l          # expect 257
 grep -h "image_name_mismatch\|mixed_image_names" <output>/data_notes_parts/IMTM/*.tsv
+
+# Last checks and upload
+
+[x] Verify upload size: du -sh EU-OS_ECBL_CP/IMTM > 9.3T
+[x] Verify number of files: find EU-OS_ECBL_CP/IMTM -type f | wc -l > 1091237
+
+[ ] Spot test: One zip opens and the image is intact. 
+
+Unzip one image zip and one mask zip in a scratch folder and open a TIFF and a mask in Fiji.
+
+[ ] The relative paths in load_data.csv resolve:
+
+f=$(find EU-OS_ECBL_CP/IMTM/workspace/load_data_csv -name load_data.csv | head -1)
+head -2 "$f" | tail -1 | tr ',' '\n' | grep EU-OS_ECBL_CP | head -1 | xargs ls -d
