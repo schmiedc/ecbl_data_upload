@@ -2,8 +2,8 @@
 #
 #SBATCH --job-name=create_keyfile_IMTM
 #SBATCH --nodes=1
-#SBATCH --output=logs/%x_%j.out
-#SBATCH --error=logs/%x_%j.err
+#SBATCH --output=/euopen/schmiedc/ecbl_data_upload/logs/%x_%j.out
+#SBATCH --error=/euopen/schmiedc/ecbl_data_upload/logs/%x_%j.err
 
 set -euo pipefail
 
@@ -18,7 +18,7 @@ export IMTM_INPUT=/euopen/screeningunit/Cellpainting/IMTM
 echo "Input: $IMTM_INPUT"
 
 # Output folder for the keyfile
-export KEYFILE_OUTPUT=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/keyfiles/
+export KEYFILE_OUTPUT=/euopen/schmiedc/ecbl_data_upload/keyfiles/
 echo "Output: $KEYFILE_OUTPUT"
 
 notebook="01_generate_key_file_IMTM.ipynb"
@@ -27,5 +27,5 @@ $env_path/bin/jupyter nbconvert \
   --to notebook \
   --execute "$base_path/$notebook" \
   --output "${notebook%.ipynb}_executed_${SLURM_JOB_ID}.ipynb" \
-  --output-dir "$base_path/logs" \
+  --output-dir "/euopen/schmiedc/ecbl_data_upload/logs" \
   --ExecutePreprocessor.timeout=-1
