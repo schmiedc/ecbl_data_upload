@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#SBATCH --job-name=create_keyfile_IMTM
+#SBATCH --job-name=create_keyfile_MEDINA
 #SBATCH --nodes=1
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
@@ -14,14 +14,14 @@ env_path=/euopen/schmiedc/envs/ecbl-data-upload
 echo "Python: $($env_path/bin/python --version)"
 
 # Input folder read by the notebook
-export IMTM_INPUT=/euopen/screeningunit/Cellpainting/IMTM
-echo "Input: $IMTM_INPUT"
+export MEDINA_INPUT=/euopen/screeningunit/Cellpainting/MEDINA
+echo "Input: $MEDINA_INPUT"
 
 # Output folder for the keyfile
 export KEYFILE_OUTPUT=/euopen/schmiedc/ECBL_upload_scripts/ecbl_data_upload/keyfiles/
 echo "Output: $KEYFILE_OUTPUT"
 
-notebook="01_generate_key_file_IMTM_HepG2.ipynb"
+notebook="01_generate_key_file_MEDINA.ipynb"
 
 $env_path/bin/jupyter nbconvert \
   --to notebook \
