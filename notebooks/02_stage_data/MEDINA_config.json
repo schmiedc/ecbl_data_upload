@@ -1,0 +1,11 @@
+{
+    "input_directory": "/euopen/screeningunit/Cellpainting/MEDINA/",
+    "output_directory": "/euopen/schmiedc/ECBL_restructure/",
+    "keyfile_directory": "/euopen/schmiedc/ecbl_data_upload/keyfiles/",
+    "filename_keyfile": "MEDINA_HepG2_keyfile_passed.csv",
+    "annotation_directory": "/euopen/schmiedc/ecbl_data_upload/outputs/MEDINA/",
+    "external_metadata_name": "external_metadata.tsv",
+    "platemap_name": "PLATEMAP_Source_Destination.csv",
+    "top_path_repository": "EU-OS_ECBL_CP",
+    "n_sites": 9
+}
