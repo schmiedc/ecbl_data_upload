@@ -8,51 +8,30 @@
 - [x] **04: mask-field check by well + field** ← the version I checked still had the old `FIELD_ROOT` cell
 - [x] **04:** `source_image`, `VEHICLE_IDS`, `.iloc[0]`
 - [x] **04: decide `annotation_type`** (add the column, or remove it from the README)
-- [ ] **03: check `MASK_PATTERN` against the mask names of one plate from the newer batches** (250417 / 250522 / 250528)
-
-ls /euopen/screeningunit/Cellpainting/IMTM/C1236R1/250417/CP_Output/Images | head -5
-
 - [x] **Resubmit 01:** new platemaps for all plates + the 20 skipped plates
+- [ ] Copy README.md and add to manifest
 
-## Priority 2 – before the upload
-- [ ] README: fill TODOs (accession, ECBD link, licence, citation, contact), DMSO convention, check disk-space factor after the run
-[ ] Finalize README.md 
-[ ] Copy README.md and add to manifest
-
-## Priority 3 – upload
+## Upload
+- [x] Verify upload size: du -sh EU-OS_ECBL_CP/IMTM > 9.3T
+- [x] Verify number of files: find EU-OS_ECBL_CP/IMTM -type f | wc -l > 1091237
 - [ ] Piecewise upload to BIA
 - [ ] Submission form: MIFA metadata for the annotations component
 - [ ] Submission description: zip-to-zip linkage of the annotations
 
-## Later – next sites
+## Next sites
 - [ ] Central site config (patterns, channel map, mask names, `FIELD_KEY`)
 - [ ] `n_sites` per plate in the keyfile (sites with 9 and 12 fields)
 - [ ] One load_data function per site in 02
-- [ ] Single-cell speed-up, if not already done for IMTM
+- [ ] Add README.md in the new version of the script
+- [ ] README assembly: Mismatch image name, missing fields
+- [ ] README: fill TODOs (accession, ECBD link, citation)
+- [ ] Fill in missing parts of REMBI file
 
 # Check missing fields:
 grep "fields missing" Log_stage_load_data.log > missing_fields_IMTM.txt
 wc -l missing_fields_IMTM.txt
 
-Additional errors 
-
-Plate - image name mismatch
-
-Images named: C1241R1
-Plate folder is named: C1241R4
-
-sbatch --job-name=check_prefixes --mem=4G --time=1:00:00 \
-       --output=/euopen/schmiedc/ecbl_data_upload/logs/check_prefixes_%j.out \
-       --wrap="/euopen/schmiedc/envs/ecbl-data-upload/bin/python Test_platename_imagename.py"
-       
-       
-ls <output>/data_notes_parts/IMTM/ | wc -l          # expect 257
-grep -h "image_name_mismatch\|mixed_image_names" <output>/data_notes_parts/IMTM/*.tsv
-
 # Last checks and upload
-
-[x] Verify upload size: du -sh EU-OS_ECBL_CP/IMTM > 9.3T
-[x] Verify number of files: find EU-OS_ECBL_CP/IMTM -type f | wc -l > 1091237
 
 [ ] Spot test: One zip opens and the image is intact. 
 
@@ -62,3 +41,13 @@ Unzip one image zip and one mask zip in a scratch folder and open a TIFF and a m
 
 f=$(find EU-OS_ECBL_CP/IMTM/workspace/load_data_csv -name load_data.csv | head -1)
 head -2 "$f" | tail -1 | tr ',' '\n' | grep EU-OS_ECBL_CP | head -1 | xargs ls -d
+
+
+
+
+
+
+
+
+
+
