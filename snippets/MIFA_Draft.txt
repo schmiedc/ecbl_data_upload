@@ -1,5 +1,0 @@
-annotation_overview: Automated segmentations of nuclei, cells and the mitochondrial skeleton for all fields of all wells, created with CellProfiler. One zip per well and object; each mask is named after the field of its source image.
-annotation_method: Automated segmentation in CellProfiler (seeded watershed; nuclei from the DNA channel, cells from the ER channel, mitochondrial skeleton from the Mito channel). No manual curation.
-annotation_type: segmentation_mask
-annotation_coverage: All imaged fields of all wells of all QC-passed plates.
-annotation_confidence_level: Automated, not manually reviewed.

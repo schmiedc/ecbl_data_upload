@@ -1,0 +1,3 @@
+Assay_Plate_Barcode,Assay_Plate,batch_date_input,batch_date,plate_name,replicate_number,imaging_date,imaging_time,project_identifier,source,cell_type,Plate_Map_Name,Batch_Number,Batch_Name,aggregated_profile,size_GB,qc_summary,note
+C1011R1_240717,C1011R1,240717,2024-07-17,C1011,R1,2024-07-18,10-16-21,EU-OS_ECBL_CP,MEDINA,HepG2,C1011_R1,1,2024_07_17_Batch1_HepG2,C1011R1_240717_2026-09-16_CP_Profiles_Aggregated.csv,65.18,pass,
+C1072R4_250508,C1072R4,250508,2025-05-08,C1072,R4,2025-10-01,14-11-54,EU-OS_ECBL_CP,MEDINA,HepG2,C1072_R4,33,2025_05_08_Batch33_HepG2,C1072R4_250508_2026-09-27_CP_Profiles_Aggregated.csv,54.73,pass,
