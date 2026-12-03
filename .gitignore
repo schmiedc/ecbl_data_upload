@@ -17,3 +17,4 @@ IMTM_Missing_Results.xlsx
 *.ods
 *.xlsx
 *.egg-info/
+keyfiles/*_keyfile_qc.csv
