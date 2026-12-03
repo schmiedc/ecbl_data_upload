@@ -37,5 +37,5 @@ jupyter nbconvert \
   --output-dir "$log_dir" \
   --ExecutePreprocessor.timeout=-1
 
-# sbatch --job-name=04_IMTM   submit_04_generate_manifest_checker.sh IMTM
-# sbatch --job-name=04_MEDINA submit_04_generate_manifest_checker.sh MEDINA
+# sbatch --job-name=04_IMTM   submit_04_generate_manifest.sh IMTM
+# sbatch --job-name=04_MEDINA submit_04_generate_manifest.sh MEDINA
