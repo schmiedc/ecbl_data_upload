@@ -18,3 +18,5 @@ IMTM_Missing_Results.xlsx
 *.xlsx
 *.egg-info/
 keyfiles/*_keyfile_qc.csv
+notebooks/00_test.ipynb
+notebooks/Test_zip.ipynb
