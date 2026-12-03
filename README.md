@@ -104,9 +104,8 @@ Python 3 with pandas, numpy, openpyxl, duckdb and Jupyter (`nbconvert`).
 
 ## License
 
-Code: <license>, see `LICENSE`.
-The data itself is published under CC BY 4.0 in the BioImage Archive.
+Code: BSD 3-Clause License, see LICENSE. The data itself is published under CC BY 4.0 in the BioImage Archive.
 
-## AI DISCLAIMER
+## Use of AI
 
-Claude code was used to generate parts and improve this data transformation workflow. The requirements were defined and drafted by hand. Results of the workflow were validated manually based on test data. 
+Parts of this workflow were generated and improved with Claude (Anthropic). The requirements were defined and drafted by hand in discussion with the BIA and Cell Painting Gallery teams. The results were checked manually on test data for correctness and consistency with the requirements, and are checked automatically against the files on disk by notebook 04.
