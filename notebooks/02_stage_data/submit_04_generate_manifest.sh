@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#SBATCH --job-name=04_IMTM
+#SBATCH --job-name=04_manifest
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=16G
@@ -19,22 +19,23 @@ env_path=/euopen/schmiedc/envs/ecbl-data-upload
 export PATH="$env_path/bin:$PATH"                 # kernel uses the environment's Python
 echo "Python: $(python --version)"
 
+site="${1:?usage: sbatch submit_04_generate_manifest_checker.sh <SITE>}"
+
 # Paths come from the config next to the notebook
-config="$base_path/IMTM_config.json"
+config="$base_path/${site}_config.json"
+echo "Site: $site"
 echo "Config: $config"
 cat "$config"
+export STAGE_CONFIG="$config"                     # notebook reads this
 
 notebook="04_generate_manifest_checker.ipynb"
 
 jupyter nbconvert \
   --to notebook \
   --execute "$base_path/$notebook" \
-  --output "${notebook%.ipynb}_executed_${SLURM_JOB_ID}.ipynb" \
+  --output "${notebook%.ipynb}_${site}_executed_${SLURM_JOB_ID}.ipynb" \
   --output-dir "$log_dir" \
   --ExecutePreprocessor.timeout=-1
 
-# Run after notebooks 01, 02 and 03 have finished:
-# sbatch submit_04_generate_manifest_checker.sh
-#
-# Or chained to running jobs (starts only if all of them succeeded):
-# sbatch --dependency=afterok:<02_job_id>:<03_array_job_id> submit_04_generate_manifest_checker.sh
+# sbatch --job-name=04_IMTM   submit_04_generate_manifest_checker.sh IMTM
+# sbatch --job-name=04_MEDINA submit_04_generate_manifest_checker.sh MEDINA
