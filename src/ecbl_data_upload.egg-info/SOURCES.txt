@@ -1,7 +1,0 @@
-pyproject.toml
-src/ecbl_data_upload/__init__.py
-src/ecbl_data_upload/paths.py
-src/ecbl_data_upload.egg-info/PKG-INFO
-src/ecbl_data_upload.egg-info/SOURCES.txt
-src/ecbl_data_upload.egg-info/dependency_links.txt
-src/ecbl_data_upload.egg-info/top_level.txt
