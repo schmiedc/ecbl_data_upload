@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#SBATCH --job-name=02_IMTM
+#SBATCH --job-name=02_stage_load_data
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
@@ -19,22 +19,26 @@ env_path=/euopen/schmiedc/envs/ecbl-data-upload
 export PATH="$env_path/bin:$PATH"                 # kernel uses the environment's Python
 echo "Python: $(python --version)"
 
+site="${1:?usage: sbatch submit_02_stage_load_data.sh <SITE>}"
+
 # Paths come from the config next to the notebook
-config="$base_path/IMTM_config.json"
+config="$base_path/${site}_config.json"
+echo "Site: $site"
 echo "Config: $config"
 cat "$config"
+export STAGE_CONFIG="$config"                     # notebook reads this
 
 notebook="02_stage_load_data.ipynb"
 
 jupyter nbconvert \
   --to notebook \
   --execute "$base_path/$notebook" \
-  --output "${notebook%.ipynb}_executed_${SLURM_JOB_ID}.ipynb" \
+  --output "${notebook%.ipynb}_${site}_executed_${SLURM_JOB_ID}.ipynb" \
   --output-dir "$log_dir" \
   --ExecutePreprocessor.timeout=-1
 
 # Run after notebook 01 has finished:
-# sbatch submit_02_stage_load_data.sh
+# sbatch --job-name=02_MEDINA submit_02_stage_load_data.sh MEDINA
 #
 # Or chained to a running 01 job (starts only if 01 succeeded):
-# sbatch --dependency=afterok:<01_job_id> submit_02_stage_load_data.sh
+# sbatch --job-name=02_MEDINA --dependency=afterok:<01_job_id> submit_02_stage_load_data.sh MEDINA
