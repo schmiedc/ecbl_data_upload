@@ -4,7 +4,7 @@
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
-#SBATCH --time=5-00:00:00
+#SBATCH --time=6-00:00:00
 #SBATCH --output=/euopen/schmiedc/ecbl_data_upload/logs/%x_%j.out
 #SBATCH --error=/euopen/schmiedc/ecbl_data_upload/logs/%x_%j.err
 
