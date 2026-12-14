@@ -39,3 +39,5 @@ jupyter nbconvert \
 #
 # All plates, at most 20 at a time (N = number of plates in the keyfile):
 # sbatch --job-name=03_MEDINA --array=0-296%20 submit_03_stage_intermediate_files.sh MEDINA
+
+# sbatch --array=0-296%5 submit_03_stage_intermediate_files.sh MEDINA

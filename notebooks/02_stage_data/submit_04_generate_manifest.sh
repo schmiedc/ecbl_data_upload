@@ -37,5 +37,6 @@ jupyter nbconvert \
   --output-dir "$log_dir" \
   --ExecutePreprocessor.timeout=-1
 
+# NOTE: First create a README.md in the main folder of the site then run job
 # sbatch --job-name=04_IMTM   submit_04_generate_manifest.sh IMTM
 # sbatch --job-name=04_MEDINA submit_04_generate_manifest.sh MEDINA
