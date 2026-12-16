@@ -2,7 +2,7 @@
 
 Notebooks and scripts that stage the EU-OPENSCREEN ECBL Cell Painting data for upload to the BioImage Archive (BIA).
 
-Each imaging site (IMTM, MEDINA, ...) is one study component. The workflow copies the original microscope images unchanged, organises them together with the analysis outputs in a Cell Painting Gallery compatible folder structure, and generates the BIA file manifest and annotations.
+Each imaging site (IMTM, MEDINA, USC, FMP) is one study component. The workflow copies the original microscope images unchanged, organises them together with the analysis outputs in a Cell Painting Gallery compatible folder structure, and generates the BIA file manifest and annotations.
 
 ## Data requirements
 
