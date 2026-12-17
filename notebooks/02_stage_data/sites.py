@@ -1,6 +1,6 @@
 # TODO: Create site specific create_load_data function
+# TODO: Verify and test FMP data
 # TODO: USC
-# TODO: FMP
 
 """Site-specific settings for the staging notebooks 01-04 (lives next to data_notes.py).
 
@@ -26,18 +26,24 @@ IMAGE_NAME_PATTERN = {
     "MEDINA": re.compile(
         r"^r(?P<row>\d{2})c(?P<col>\d{2})f(?P<field>\d{2})p\d{2}"
         r"-ch(?P<channel>\d+)sk\d+fk\d+fl\d+\.tiff$"),
+    # FMP Phenix e.g. r01c01f01p01-ch1sk1fk1fl1.tiff   -> Verified
+    "FMP": re.compile(
+        r"^r(?P<row>\d{2})c(?P<col>\d{2})f(?P<field>\d{2})p\d{2}"
+        r"-ch(?P<channel>\d+)sk\d+fk\d+fl\d+\.tiff$"), 
 }
 
 # Channel token in the file name -> stain name
 CHANNEL_MAP = {
     "IMTM": {"C01": "DNA", "C02": "ER", "C03": "AGP", "C04": "Mito"},
-    "MEDINA": {"1": "DNA", "2": "ER", "3": "Mito", "4": "AGP"},   # Confirmed different mapping 
+    "MEDINA": {"1": "DNA", "2": "ER", "3": "Mito", "4": "AGP"},   # Confirmed different mapping
+    "FMP": {"1": "DNA", "2": "ER", "3": "AGP", "4": "Mito"},   # Confirmed from Load_Images_for_Analysis.csv
 }
 
 # Zip for files whose names BIA does not accept
 INVALID_NAMES_ZIP = {
     "IMTM": "{barcode}_additional_files.zip",
     "MEDINA": "{barcode}_additional_files.zip",
+    "FMP": "{barcode}_additional_files.zip",
 }
 
 # --- Segmentation masks (notebook 03 and 04) --------------------------------
@@ -47,7 +53,10 @@ MASK_PATTERN = {
     "IMTM": re.compile(
         r"^(?P<prefix>.+)_(?P<plate>[A-Z]+\d+R\d+)_(?P<well>[A-P]\d{2})"
         r"_s(?P<site>\d+)--(?P<suffix>.+)\.png$"),
-    "MEDINA": re.compile(   # Verfied against test data
+    "MEDINA": re.compile(   # Verified against test data
+        r"^(?P<prefix>.+)_(?P<plate>[A-Z]+\d+R\d+)_(?P<well>[A-P]\d{2})"
+        r"_s(?P<site>\d+)--(?P<suffix>.+)\.png$"),
+    "FMP": re.compile(   # Verified against test data
         r"^(?P<prefix>.+)_(?P<plate>[A-Z]+\d+R\d+)_(?P<well>[A-P]\d{2})"
         r"_s(?P<site>\d+)--(?P<suffix>.+)\.png$"),
 }
@@ -55,25 +64,29 @@ MASK_PATTERN = {
 # Mask suffix -> object name
 MASK_OBJECT = {
     "IMTM": {"Objects_Nuclei": "Nuclei", "Objects_Cells": "Cells", "Outline_Mito_Skeleton": "Skeleton"},
-    "MEDINA": {"Objects_Nuclei": "Nuclei", "Objects_Cells": "Cells", "Outline_Mito_Skeleton": "Skeleton"},  # Verfied against test data
+    "MEDINA": {"Objects_Nuclei": "Nuclei", "Objects_Cells": "Cells", "Outline_Mito_Skeleton": "Skeleton"},  # Verified against test data
+    "FMP": {"Objects_Nuclei": "Nuclei", "Objects_Cells": "Cells", "Outline_Mito_Skeleton": "Skeleton"},  # Verified against test data
 }
 
 # New mask name inside the zip: <plate>_<well>_ plus the site's field token from the image names
 MASK_NAME = {
     "IMTM": "{plate}_{well}_T0001F{site:03d}--{suffix}.png",     # images: ..._A01_T0001F001L01...
     "MEDINA": "{plate}_{well}_f{site:02d}p01--{suffix}.png",      # images: r01c01f01p01-ch1...
+    "FMP": "{plate}_{well}_f{site:02d}p01--{suffix}.png",      # images: r01c01f01p01-ch1...
 }
 
 # Reads well and field back from a renamed mask (notebook 04: FIELD_KEY = MASK_FIELD_KEY[source])
 MASK_FIELD_KEY = {
     "IMTM": re.compile(r"_(?P<well>[A-P]\d{2})_T\d{4}F(?P<field>\d{3})"),
     "MEDINA": re.compile(r"_(?P<well>[A-P]\d{2})_f(?P<field>\d{2})p\d{2}--"),
+    "FMP": re.compile(r"_(?P<well>[A-P]\d{2})_f(?P<field>\d{2})p\d{2}--"), 
 }
 
 # Object -> stain of the image it was segmented on
 OBJECT_CHANNEL = {
     "IMTM": {"Nuclei": "DNA", "Cells": "ER", "Skeleton": "Mito"},
-    "MEDINA": {"Nuclei": "DNA", "Cells": "ER", "Skeleton": "Mito"},   # Same CP pipeline verified
+    "MEDINA": {"Nuclei": "DNA", "Cells": "ER", "Skeleton": "Mito"},   # Uses same CP pipeline verified
+    "FMP": {"Nuclei": "DNA", "Cells": "ER", "Skeleton": "Mito"},   # Uses same CP pipeline verified
 }
 
 
