@@ -1,0 +1,3 @@
+"Assay_Plate_Barcode","Assay_Plate","batch_date_input","batch_date","plate_name","replicate_number","imaging_date","imaging_time","project_identifier","source","cell_type","Plate_Map_Name","Batch_Number","Batch_Name","aggregated_profile","size_GB","qc_summary","note"
+"C1104R1_240904","C1104R1",240904,2024-09-04,"C1104","R1",2024-09-27,"16-06-06","EU-OS_ECBL_CP","FMP","HepG2","C1104_R1",3,"2024_09_04_Batch3_HepG2","C1104R1_240904_2024-10-10_CP_Profiles_Aggregated.csv",57.72,"pass",
+"C1150R3_261119","C1150R3",261119,2026-11-19,"C1150","R3",2026-11-23,"10-51-14","EU-OS_ECBL_CP","FMP","HepG2","C1150_R3",31,"2026_11_19_Batch31_HepG2","C1150R3_261119_2026-11-27_CP_Profiles_Aggregated.csv",44.54,"pass",
